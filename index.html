@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FACULTY STRATEGIC ROADMAP 2027 | FAMET — Universiti Geomatika Malaysia DU059(W)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            ugm: {
+              maroon: '#7A1C1C',
+              maroonDark: '#5A1313',
+              navy: '#0F172A',
+              gold: '#C59B27',
+              emerald: '#059669',
+              amber: '#D97706',
+              crimson: '#DC2626'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tab-panel { display: none; animation: panelReveal 0.22s ease-out; }
+    .tab-panel.active { display: block; }
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    input[type="range"] { accent-color: #7A1C1C; cursor: pointer; }
+    .dark input[type="range"] { accent-color: #C59B27; }
+    @media print {
+      #stickyHeader, .no-print { display: none !important; }
+      .tab-panel { display: block !important; page-break-after: always; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+
+  <!-- Sticky Top Command Header -->
+  <header id="stickyHeader" class="sticky top-0 z-40 bg-ugm-navy/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Row: Branding & Badges -->
+      <div class="py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-800/90">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-ugm-maroon to-ugm-maroonDark border border-ugm-gold/60 flex items-center justify-center shadow shrink-0">
+            <span class="font-extrabold text-ugm-gold text-base tracking-tight">UGM</span>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-ugm-maroon text-white border border-ugm-gold/40">
+                HALA TUJU V1.4 | AS OF 7 DECEMBER 2026
+              </span>
+              <span class="text-xs font-semibold text-slate-300">Universiti Geomatika Malaysia (DU059(W))</span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white mt-0.5">
+              FACULTY STRATEGIC ROADMAP 2027 — <span class="text-ugm-gold">FAMET</span>
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 no-print">
+          <button onclick="openBriefModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 flex items-center gap-1.5 transition">
+            <i data-lucide="file-text" class="w-3.5 h-3.5 text-ugm-gold"></i> Executive Brief
+          </button>
+          <button id="themeToggleBtn" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 flex items-center gap-1.5 transition">
+            <i data-lucide="sun-moon" class="w-3.5 h-3.5 text-ugm-gold"></i> <span id="themeLabel">Light Mode</span>
+          </button>
+          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 flex items-center gap-1.5 transition">
+            <i data-lucide="printer" class="w-3.5 h-3.5 text-slate-300"></i> Print
+          </button>
+          <button onclick="activateTab('simulator')" class="px-4 py-2 rounded-xl bg-ugm-gold hover:bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow transition">
+            <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Quick KPI Simulator
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row: 6 Interactive Navigation Tabs -->
+      <nav class="py-2 flex items-center gap-1.5 overflow-x-auto custom-scroll no-print">
+        <button data-tab="overview" class="nav-btn active px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-ugm-maroon text-white shadow-sm flex items-center gap-2 transition">
+          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> 1. Executive Overview &amp; 2027 KPIs
+        </button>
+        <button data-tab="students" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white flex items-center gap-2 transition">
+          <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> 2. Students, GOT &amp; PTPTN
+        </button>
+        <button data-tab="workforce" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white flex items-center gap-2 transition">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i> 3. Workforce &amp; SETARA
+        </button>
+        <button data-tab="research" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white flex items-center gap-2 transition">
+          <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i> 4. Research &amp; MyRA
+        </button>
+        <button data-tab="gaps" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white flex items-center gap-2 transition">
+          <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i> 5. Gap Analysis &amp; 2027 Closure
+        </button>
+        <button data-tab="simulator" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white flex items-center gap-2 transition">
+          <i data-lucide="sliders" class="w-3.5 h-3.5 text-ugm-gold"></i> 6. Interactive 2027 KPI Simulator
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Active View Subtitle Banner -->
+    <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-ugm-maroon dark:text-ugm-gold">Faculty of AI &amp; Meta Technologies (FAMET)</div>
+        <p id="activeViewSubtitle" class="text-sm font-semibold text-slate-700 dark:text-slate-300">
+          View 1: Executive Overview, 5 Strategic Pillars, 12 KRAs, and 2027 Implementation Priority Focus.
+        </p>
+      </div>
+      <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
+        Baseline: <span class="font-bold text-slate-800 dark:text-slate-200">2026 Actual</span> &rarr; Horizon: <span class="font-bold text-ugm-emerald dark:text-emerald-400">2027 Target</span>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: EXECUTIVE OVERVIEW & 2027 KPIs                                -->
+    <!-- ===================================================================== -->
+    <div id="panel-overview" class="tab-panel active space-y-6">
+      <!-- 6 Top Executive KPI Summary Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+        <!-- 1. Total Students -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+            <span>Total Students</span>
+            <span class="w-8 h-8 rounded-xl bg-red-50 dark:bg-red-950/60 text-ugm-maroon dark:text-red-400 flex items-center justify-center"><i data-lucide="users" class="w-4 h-4"></i></span>
+          </div>
+          <div class="text-2xl font-mono font-extrabold text-slate-900 dark:text-white">463 <span class="font-sans text-xs font-semibold text-slate-500">Active</span></div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-1.5 leading-snug">
+            <strong class="font-mono text-slate-800 dark:text-slate-200">259</strong> Local FT • <strong class="font-mono text-ugm-amber dark:text-amber-400">203</strong> Intl FT<br />
+            <strong class="font-mono">1</strong> Local PT • <strong class="font-mono">0</strong> Intl PT (12 Progs)
+          </div>
+        </div>
+
+        <!-- 2. Graduate on Time (GOT) -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+            <span>Graduate on Time</span>
+            <span class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-ugm-emerald dark:text-emerald-400 flex items-center justify-center"><i data-lucide="award" class="w-4 h-4"></i></span>
+          </div>
+          <div class="flex items-baseline gap-2 font-mono">
+            <span class="text-2xl font-extrabold text-slate-900 dark:text-white">88%</span>
+            <span class="text-xs font-extrabold text-ugm-emerald dark:text-emerald-400">&rarr; 93% (+5%)</span>
+          </div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-1.5 leading-snug">
+            <strong class="font-mono text-slate-800 dark:text-slate-200">104 / 118</strong> Graduated on Time<br />
+            HoD Prerequisite Tracking
+          </div>
+        </div>
+
+        <!-- 3. Graduate Employability (GE) -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+            <span>Employability (GE)</span>
+            <span class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-ugm-amber dark:text-amber-400 flex items-center justify-center"><i data-lucide="briefcase" class="w-4 h-4"></i></span>
+          </div>
+          <div class="flex items-baseline gap-2 font-mono">
+            <span class="text-2xl font-extrabold text-slate-900 dark:text-white">60%</span>
+            <span class="text-xs font-extrabold text-ugm-amber dark:text-amber-400">&rarr; 70% (+10%)</span>
+          </div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-1.5 leading-snug">
+            Industry Bootcamps &amp; Certs<br />
+            Early Career Matching
+          </div>
+        </div>
+
+        <!-- 4. Indexed Publications (WoS/Scopus) -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+            <span>WoS / Scopus Pubs</span>
+            <span class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 flex items-center justify-center"><i data-lucide="book-open" class="w-4 h-4"></i></span>
+          </div>
+          <div class="flex items-baseline gap-2 font-mono">
+            <span class="text-2xl font-extrabold text-slate-900 dark:text-white">3</span>
+            <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">&rarr; 14 Pubs</span>
+          </div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-1.5 leading-snug">
+            Led by <strong>Dr Alfatih &amp; Dr Muaadh</strong><br />
+            Target: <strong class="font-mono">5</strong> Citations • <strong class="font-mono">1</strong> IP
+          </div>
+        </div>
+
+        <!-- 5. Grants & Faculty Income -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+            <span>Grants &amp; Income</span>
+            <span class="w-8 h-8 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 flex items-center justify-center"><i data-lucide="banknote" class="w-4 h-4"></i></span>
+          </div>
+          <div class="text-lg font-mono font-extrabold text-slate-900 dark:text-white leading-snug">1 Grant • RM 10K</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-1.5 leading-snug">
+            2026: <strong class="font-mono text-ugm-crimson dark:text-red-400">0 Grants / RM 0</strong><br />
+            Short Courses &amp; Consultancy
+          </div>
+        </div>
+
+        <!-- 6. Workforce & Active MoUs -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+            <span>Workforce &amp; MoUs</span>
+            <span class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center"><i data-lucide="handshake" class="w-4 h-4"></i></span>
+          </div>
+          <div class="text-lg font-mono font-extrabold text-slate-900 dark:text-white leading-snug">11 Staff • 4 MoUs</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-1.5 leading-snug">
+            <strong class="font-mono">8 FT / 3 PT</strong> (2 Ts., 3 GT)<br />
+            MoU/MoA: <strong class="font-mono text-ugm-emerald dark:text-emerald-400">0 &rarr; 4 Active</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grouped Bar Chart + 3 Implementation Priority Focus Cards -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <div class="xl:col-span-7 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white">2026 Baseline vs. 2027 KPI Targets (Percentage KRAs)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Employability (60%&rarr;70%), GOT (88%&rarr;93%), AI Curriculum (40%&rarr;75%), Training (70%&rarr;90%), Lab &amp; Licences (25%&rarr;100%)</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-red-50 text-ugm-maroon dark:bg-red-950 dark:text-red-300">5 Percentage KRAs</span>
+          </div>
+          <div class="h-80 relative">
+            <canvas id="overviewComparisonChart"></canvas>
+          </div>
+        </div>
+
+        <div class="xl:col-span-5 flex flex-col justify-between gap-3.5">
+          <div class="bg-gradient-to-br from-ugm-navy via-slate-900 to-ugm-maroonDark text-white rounded-2xl p-5 border border-slate-800 shadow-sm">
+            <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-ugm-gold mb-1">2027 Implementation Priority Focus</div>
+            <h3 class="text-base font-bold">Three Strategic Execution Approaches</h3>
+            <p class="text-xs text-slate-300 mt-1">Management focus areas designed to achieve 2027 KPI targets without overburdening faculty members.</p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border-l-4 border-ugm-maroon border-y border-r border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-1">
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white">1. Targeted Academic Recovery</h4>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-red-100 text-ugm-maroon dark:bg-red-950 dark:text-red-300">HoD KPI</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Establish dedicated KPIs for Heads of Department to monitor passing rates of critical prerequisite subjects at the end of every semester so that course registration chains in subsequent semesters are not disrupted.</p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border-l-4 border-ugm-gold border-y border-r border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-1">
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white">2. Research Clusters</h4>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300">Group KPIs</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Replace purely individual KPI approaches with research group-based KPIs, where lecturers holding administrative positions are supported by group members in producing publications and applying for grants.</p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border-l-4 border-ugm-emerald border-y border-r border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-1">
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white">3. Monetizing Expertise</h4>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">RM 10,000 Target</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Leverage faculty laboratories and lecturers' expertise to offer short courses (upskilling/reskilling) to external parties in order to reduce sole reliance on government grants.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable & Searchable Master 5-Pillar / 12-KRA Strategic Matrix Table -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Master Strategic Matrix: 5 Pillars &amp; 12 KRAs (2026 vs. 2027)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Filter by Strategic Pillar or search across KRAs, 2026 achievements, 2027 targets, deltas, and initiatives</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input type="text" id="kpiSearchInput" placeholder="Search KRA, target, or initiative..." class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-ugm-maroon w-full sm:w-60" />
+            <div class="flex flex-wrap gap-1.5" id="pillarFilterButtons">
+              <button data-pillar="ALL" class="pillar-btn active px-3 py-1.5 rounded-xl text-xs font-bold bg-ugm-maroon text-white">All (12)</button>
+              <button data-pillar="Pillar 1" class="pillar-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Pillar 1</button>
+              <button data-pillar="Pillar 2" class="pillar-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Pillar 2</button>
+              <button data-pillar="Pillar 3" class="pillar-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Pillar 3</button>
+              <button data-pillar="Pillar 4" class="pillar-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Pillar 4</button>
+              <button data-pillar="Pillar 5" class="pillar-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Pillar 5</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50">
+                <th class="py-3 px-3 rounded-tl-xl w-10">#</th>
+                <th class="py-3 px-3">Strategic Pillar</th>
+                <th class="py-3 px-3">Key Result Area (KRA)</th>
+                <th class="py-3 px-3">2026 Achievement</th>
+                <th class="py-3 px-3">2027 KPI Target</th>
+                <th class="py-3 px-3">Delta / Shift</th>
+                <th class="py-3 px-3 rounded-tr-xl">Key Initiatives</th>
+              </tr>
+            </thead>
+            <tbody id="masterKpiBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: STUDENTS, GOT & PTPTN                                         -->
+    <!-- ===================================================================== -->
+    <div id="panel-students" class="tab-panel space-y-6">
+      <!-- Stacked Horizontal Bar Chart + Demographic Summary -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <div class="xl:col-span-8 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">2026 Student Enrollment Across Programmes</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Grand Total: 463 Students (259 Local FT, 203 International FT, 1 Local PT, 0 International PT)</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-red-100 text-ugm-maroon dark:bg-red-950 dark:text-red-300">As of 7 Dec 2026</span>
+          </div>
+          <div class="h-96 relative">
+            <canvas id="enrolmentStackedChart"></canvas>
+          </div>
+        </div>
+
+        <div class="xl:col-span-4 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Cohort Composition Split</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Registry distribution across study mode &amp; origin</p>
+          </div>
+          <div class="h-52 relative my-3">
+            <canvas id="cohortSplitChart"></canvas>
+          </div>
+          <div class="space-y-2 text-xs pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+              <span class="font-medium text-slate-600 dark:text-slate-300">Local Full-Time (FT)</span>
+              <strong class="font-mono font-extrabold text-ugm-maroon dark:text-red-400">259 (55.9%)</strong>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+              <span class="font-medium text-slate-600 dark:text-slate-300">International Full-Time (FT)</span>
+              <strong class="font-mono font-extrabold text-ugm-gold dark:text-amber-400">203 (43.8%)</strong>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+              <span class="font-medium text-slate-600 dark:text-slate-300">Local Part-Time (PT)</span>
+              <strong class="font-mono font-extrabold text-slate-800 dark:text-slate-200">1 (0.2%)</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Searchable & Filterable Student Enrollment Table (Exact V1_4 Figures) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Number of Students by Programme (2026)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Search or filter by programme level • Exact figures from HALA TUJU V1_4</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="levelFilter" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+              <option value="ALL">All Levels (12)</option>
+              <option value="Diploma">Diploma (4)</option>
+              <option value="Bachelor">Bachelor (4)</option>
+              <option value="Postgrad">Master &amp; PhD (4)</option>
+            </select>
+            <input type="text" id="enrolmentSearch" placeholder="Search programme..." class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-ugm-maroon w-full sm:w-56" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50">
+                <th class="py-3 px-4 w-10">#</th>
+                <th class="py-3 px-4">Program</th>
+                <th class="py-3 px-4 text-right">Local (FT)</th>
+                <th class="py-3 px-4 text-right">International (FT)</th>
+                <th class="py-3 px-4 text-right">Local (PT)</th>
+                <th class="py-3 px-4 text-right">International (PT)</th>
+                <th class="py-3 px-4 text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody id="enrolmentTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 font-mono text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-3">
+          * Registry Note: Per HALA TUJU V1_4 source table, Bachelor of Computer Science displays <strong>19</strong> Local (FT) / <strong>0</strong> Intl (FT) with reported Total <strong>91</strong>; BIT (Cybersecurity) displays <strong>17</strong> Local (FT) / <strong>2</strong> Intl (FT) with reported Total <strong>73</strong>; Master of IT displays <strong>1</strong> Local (FT) / <strong>3</strong> Intl (FT) with reported Total <strong>31</strong>. Grand Total row reflects the official faculty registry sum: <strong>259 Local (FT) + 203 International (FT) + 1 Local (PT) + 0 International (PT) = 463</strong>.
+        </p>
+      </div>
+
+      <!-- GOT Distribution Chart & Table + PTPTN Payment Performance -->
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <!-- GOT 2026 -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Graduate on Time (GOT) Distribution (2026)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Overall Cohort: 104 / 118 (88%) vs. 2027 Target (93%)</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-ugm-crimson dark:bg-rose-950 dark:text-red-300">2 Bottleneck Alerts</span>
+          </div>
+          <div class="h-52 relative">
+            <canvas id="gotComparisonChart"></canvas>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                  <th class="py-2 px-2">Programme</th>
+                  <th class="py-2 px-2 text-right">Students</th>
+                  <th class="py-2 px-2 text-right">GOT</th>
+                  <th class="py-2 px-2 text-right">%</th>
+                  <th class="py-2 px-2">Diagnostic Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr>
+                  <td class="py-2 px-2 font-medium">Diploma in Law Enforcement</td>
+                  <td class="py-2 px-2 text-right font-mono">69</td>
+                  <td class="py-2 px-2 text-right font-mono">64</td>
+                  <td class="py-2 px-2 text-right font-mono font-bold text-ugm-emerald dark:text-emerald-400">93%</td>
+                  <td class="py-2 px-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Meets 2027 Target</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-2 font-medium">Diploma in Creative Multimedia</td>
+                  <td class="py-2 px-2 text-right font-mono">7</td>
+                  <td class="py-2 px-2 text-right font-mono">7</td>
+                  <td class="py-2 px-2 text-right font-mono font-bold text-ugm-emerald dark:text-emerald-400">100%</td>
+                  <td class="py-2 px-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">100% Completion</span></td>
+                </tr>
+                <tr class="bg-rose-50/80 dark:bg-rose-950/30">
+                  <td class="py-2 px-2 font-bold text-rose-900 dark:text-rose-200">Bachelor of Computer Science</td>
+                  <td class="py-2 px-2 text-right font-mono">13</td>
+                  <td class="py-2 px-2 text-right font-mono">6</td>
+                  <td class="py-2 px-2 text-right font-mono font-extrabold text-ugm-crimson dark:text-red-400">46%</td>
+                  <td class="py-2 px-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-ugm-crimson dark:bg-rose-950 dark:text-red-300">Bottleneck Alert</span></td>
+                </tr>
+                <tr class="bg-amber-50/80 dark:bg-amber-950/30">
+                  <td class="py-2 px-2 font-bold text-amber-900 dark:text-amber-200">Bachelor of Information Technology (Cybersecurity)</td>
+                  <td class="py-2 px-2 text-right font-mono">5</td>
+                  <td class="py-2 px-2 text-right font-mono">3</td>
+                  <td class="py-2 px-2 text-right font-mono font-extrabold text-ugm-amber dark:text-amber-400">60%</td>
+                  <td class="py-2 px-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Bottleneck Alert</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-2 font-medium">Master of Information Technology</td>
+                  <td class="py-2 px-2 text-right font-mono">24</td>
+                  <td class="py-2 px-2 text-right font-mono">24</td>
+                  <td class="py-2 px-2 text-right font-mono font-bold text-ugm-emerald dark:text-emerald-400">100%</td>
+                  <td class="py-2 px-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">100% Completion</span></td>
+                </tr>
+                <tr class="font-extrabold bg-slate-100 dark:bg-slate-800">
+                  <td class="py-2 px-2">Total Cohort</td>
+                  <td class="py-2 px-2 text-right font-mono">118</td>
+                  <td class="py-2 px-2 text-right font-mono">104</td>
+                  <td class="py-2 px-2 text-right font-mono text-ugm-maroon dark:text-ugm-gold">88%</td>
+                  <td class="py-2 px-2 text-slate-500">2027 KPI Target: 93%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PTPTN Payment Performance Cards & Bars -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">PTPTN Payment Performance</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Aggregate Achieved: 151 / 203 Students (74.38%)</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">4 Programmes</span>
+            </div>
+
+            <div class="space-y-4 mt-4">
+              <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60">
+                <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+                  <span class="text-slate-900 dark:text-white">Diploma in Computer Science</span>
+                  <span class="font-mono text-ugm-emerald dark:text-emerald-400">4 / 4 (100.00%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                  <div class="h-full bg-ugm-emerald rounded-full" style="width: 100%"></div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+                  <span class="text-slate-900 dark:text-white">Diploma in Broadcast Journalism</span>
+                  <span class="font-mono text-ugm-amber dark:text-amber-400">32 / 42 (76.19%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                  <div class="h-full bg-ugm-gold rounded-full" style="width: 76.19%"></div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+                  <span class="text-slate-900 dark:text-white">Diploma in Integrative Broadcasting</span>
+                  <span class="font-mono text-ugm-amber dark:text-amber-400">17 / 23 (73.91%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                  <div class="h-full bg-ugm-gold rounded-full" style="width: 73.91%"></div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+                  <span class="text-slate-900 dark:text-white">Diploma in Creative Multimedia</span>
+                  <span class="font-mono text-ugm-amber dark:text-amber-400">98 / 134 (73.13%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                  <div class="h-full bg-ugm-gold rounded-full" style="width: 73.13%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Academic Program 2026 (12) & Development of New Programmes Pipeline -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Current Academic Program 2026 (12 Offerings)</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Active Portfolio</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">1. Diploma in Creative Multimedia (FA)</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">2. Diploma in Mass Communication</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">3. Diploma in Law Enforcement</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">4. Diploma in Computer Science</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">5. Bachelor of Law Enforcement</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">6. Bachelor of Computer Science</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">7. Bachelor of IT (Cybersecurity)</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">8. Bachelor of IT (ODL)</div>
+            <div class="p-2.5 rounded-xl bg-red-50/80 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 font-semibold text-ugm-maroon dark:text-red-300">9. Master of Law Enforcement</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">10. Master of Information Technology</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">11. Master of Data Science</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">12. PhD Information Technology (ODL)</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Development of New Programme Pipeline</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300">Pre-2027 Expansion</span>
+          </div>
+          <div class="p-4 rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-xs space-y-1.5">
+            <div class="font-extrabold uppercase tracking-wider text-ugm-maroon dark:text-red-300">MQA Programmes (PA Before 2027)</div>
+            <ul class="list-disc list-inside space-y-1 text-slate-800 dark:text-slate-200">
+              <li><strong>Master of Artificial Intelligence</strong> — to receive Provisional Accreditation (PA) before 2027</li>
+              <li><strong>PhD in Law Enforcement</strong> — to receive Provisional Accreditation (PA) before 2027</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 text-xs space-y-1.5">
+            <div class="font-extrabold uppercase tracking-wider text-amber-900 dark:text-amber-300">Proposed TVET Programmes (NOSS Standards)</div>
+            <ul class="list-disc list-inside space-y-1 text-slate-800 dark:text-slate-200">
+              <li><strong>Computer System Operation</strong> (<span class="font-mono">NOSS: IT-020-3:2013</span>)</li>
+              <li><strong>Investigation Detectives</strong> (<span class="font-mono">NOSS: SS-060-3</span>)</li>
+              <li><strong>Interactive Multimedia Design</strong> (<span class="font-mono">NOSS: J582-001-3:2019</span>)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: WORKFORCE & SETARA                                            -->
+    <!-- ===================================================================== -->
+    <div id="panel-workforce" class="tab-panel space-y-6">
+      <!-- Qualification Donut, Employment Donut, MBOT Certifications Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Academic Qualification Mix</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">3 PhD (27.3%) • 6 Master's (54.5%) • 2 Bachelor's (18.2%)</p>
+          <div class="h-48 relative"><canvas id="qualDonutChart"></canvas></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Employment Status Split</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">8 Full Time (72.7%) • 3 Part Time (27.3%)</p>
+          <div class="h-48 relative"><canvas id="empDonutChart"></canvas></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">MBOT Professional Certifications</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Malaysia Board of Technologists (5 Registered: 4 IT, 1 CM)</p>
+          </div>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 flex items-center justify-between">
+              <div>
+                <div class="font-bold text-amber-900 dark:text-amber-300">Professional Technologist (Ts.)</div>
+                <div class="text-[11px] text-amber-800 dark:text-amber-400">Assoc. Prof. Ts. Noor Asiah &amp; Dr. Suthan (IT)</div>
+              </div>
+              <span class="font-mono text-xl font-extrabold text-amber-800 dark:text-amber-300">2</span>
+            </div>
+            <div class="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 flex items-center justify-between">
+              <div>
+                <div class="font-bold text-ugm-maroon dark:text-red-300">Graduate Technologist (GT)</div>
+                <div class="text-[11px] text-red-800 dark:text-red-400">Mohamad 'Isa (IT), Asnita (IT), Liyana Haryza (CM)</div>
+              </div>
+              <span class="font-mono text-xl font-extrabold text-ugm-maroon dark:text-red-300">3</span>
+            </div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">
+              2027 Action Plan: Upgrade all <strong>3 MBOT GT</strong> staff to full <strong>Ts.</strong> status and place staff on formal industrial attachments.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Searchable & Filterable 11-Staff Directory -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">SETARA Readiness: FAMET Workforce Directory (11 Staff)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Search or filter by qualification, employment status, and MBOT/research credentials</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input type="text" id="staffSearchInput" placeholder="Search staff name or badge..." class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-ugm-maroon" />
+            <select id="qualFilter" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+              <option value="ALL">All Qualifications</option>
+              <option value="PhD">PhD (3)</option>
+              <option value="Master">Master's Degree (6)</option>
+              <option value="Bachelor">Bachelor Degree (2)</option>
+            </select>
+            <select id="statusFilter" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+              <option value="ALL">All Employment</option>
+              <option value="Full Time">Full Time (8)</option>
+              <option value="Part Time">Part Time (3)</option>
+            </select>
+            <select id="credFilter" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+              <option value="ALL">All Credentials</option>
+              <option value="Ts.">MBOT Ts. (2)</option>
+              <option value="GT">MBOT GT (3)</option>
+              <option value="Research">Lead / Active Researchers (4)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50">
+                <th class="py-3 px-4 w-12">No.</th>
+                <th class="py-3 px-4">Name</th>
+                <th class="py-3 px-4">Academic Qualification</th>
+                <th class="py-3 px-4">Employment Status</th>
+                <th class="py-3 px-4">MBOT Certification / Role</th>
+              </tr>
+            </thead>
+            <tbody id="staffDirectoryBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Training, Academic Development & Industry Engagement Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-9 h-9 rounded-xl bg-red-100 dark:bg-red-950/60 text-ugm-maroon dark:text-red-300 flex items-center justify-center"><i data-lucide="cpu" class="w-4 h-4"></i></span>
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white">Training &amp; Workshops (2026)</h4>
+          </div>
+          <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-2 list-disc list-inside">
+            <li><strong>AI Gemini Google Educator</strong> certification &amp; AI teaching workshops</li>
+            <li><strong>National Competency Standard (NCS)</strong> Train-the-Trainer (TTT)</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 flex items-center justify-center"><i data-lucide="presentation" class="w-4 h-4"></i></span>
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white">Academic Development (2026)</h4>
+          </div>
+          <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-2 list-disc list-inside">
+            <li><strong>LMS Content Workshop</strong></li>
+            <li><strong>OBE Training</strong> (Outcome-Based Education)</li>
+            <li><strong>ClouTech &amp; Data Center Conference 2026</strong></li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-ugm-emerald dark:text-emerald-300 flex items-center justify-center"><i data-lucide="building-2" class="w-4 h-4"></i></span>
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white">Industry Engagement (2026)</h4>
+          </div>
+          <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-2 list-disc list-inside">
+            <li><strong>FAMET Day — Les' Copaque Production:</strong> Industry sharing session on storyboard creation</li>
+            <li><strong>THULIJA Technologies:</strong> TOPCODERS 2026</li>
+            <li><strong>TOKENLAT AI (China):</strong> International industry engagement with Mr. Sunny</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 9-Area SETARA Workforce & Infrastructure Baseline Status Cards -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">SETARA Readiness: Current 2026 Workforce &amp; Infrastructure Baseline (9 Areas)</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Workforce Baseline (5 areas) and Infrastructure Baseline (4 areas) — 2 Adequate vs. 7 Gap</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
+          <div class="p-3.5 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20">
+            <div class="flex justify-between items-center mb-1"><span class="font-bold">Workforce: Academic Staff Capacity</span><span class="px-2 py-0.5 rounded bg-rose-100 text-ugm-crimson dark:bg-rose-950 dark:text-red-300 font-bold">Gap</span></div>
+            <p class="text-slate-600 dark:text-slate-400">Core full-time and part-time lecturers are in place to cover all scheduled courses and student supervision.</p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/40 dark:bg-emerald-950/20">
+            <div class="flex justify-between items-center mb-1"><span class="font-bold">Workforce: Academic Qualifications</span><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">Adequate</span></div>
+            <p class="text-slate-600 dark:text-slate-400">Majority of academic staff meet minimum MQA qualification requirements (Master's/PhD) for their respective teaching levels.</p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20">
+            <div class="flex justify-between items-center mb-1"><span class="font-bold">Workforce: Professional &amp; Industry Expertise</span><span class="px-2 py-0.5 rounded bg-rose-100 text-ugm-crimson dark:bg-rose-950 dark:text-red-300 font-bold">Gap</span></div>
+            <p class="text-slate-600 dark:text-slate-400">Selected faculty members hold professional body memberships (2 Ts., 3 GT).</p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20">
+            <div class="flex justify-between items-center mb-1"><span class="font-bold">Workforce: Research &amp; Academic Recognition</span><span class="px-2 py-0.5 rounded bg-rose-100 text-ugm-crimson dark:bg-rose-950 dark:text-red-300 font-bold">Gap</span></div>
+            <p class="text-slate-600 dark:text-slate-400">Active participation in internal research, conference presentations, and baseline journal publications.</p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20">
+            <div class="flex justify-between items-center mb-1"><span class="font-bold">Workforce: Technical &amp; Lab Support Staff</span><span class="px-2 py-0.5 rounded bg-rose-100 text-ugm-crimson dark:bg-rose-950 dark:text-red-300 font-bold">Gap</span></div>
+            <p class="text-slate-600 dark:text-slate-400">Dedicated lab technicians and IT support staff are available to manage daily practical sessions and equipment maintenance.</p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/40 dark:bg-emerald-950/20">
+            <div class="flex justify-between items-center mb-1"><span class="font-bold">Infrastructure: Classrooms</span><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">Adequate</span></div>
+            <p class="text-slate-600 dark:text-slate-400">Existing classrooms are functional, meet capacity requirements, and support baseline programme delivery.</p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20">
+            <div class="flex justify-between items-center mb-1"><span class="font-bold">Infrastructure: Computer Laboratories</span><span class="px-2 py-0.5 rounded bg-rose-100 text-ugm-crimson dark:bg-rose-950 dark:text-red-300 font-bold">Gap</span></div>
+            <p class="text-slate-600 dark:text-slate-400">Computer labs are available and operational for scheduled practical sessions.</p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20">
+            <div class="flex justify-between items-center mb-1"><span class="font-bold">Infrastructure: Software</span><span class="px-2 py-0.5 rounded bg-rose-100 text-ugm-crimson dark:bg-rose-950 dark:text-red-300 font-bold">Gap</span></div>
+            <p class="text-slate-600 dark:text-slate-400">Core teaching software is installed and available for basic classroom and lab activities.</p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20">
+            <div class="flex justify-between items-center mb-1"><span class="font-bold">Infrastructure: Learning Resources</span><span class="px-2 py-0.5 rounded bg-rose-100 text-ugm-crimson dark:bg-rose-950 dark:text-red-300 font-bold">Gap</span></div>
+            <p class="text-slate-600 dark:text-slate-400">Learning Management System (LMS) and core digital resources are operational for students and lecturers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: RESEARCH & MYRA                                               -->
+    <!-- ===================================================================== -->
+    <div id="panel-research" class="tab-panel space-y-6">
+      <!-- Researcher Performance KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Active Researchers (2026)</div>
+          <div class="text-2xl font-mono font-extrabold text-slate-900 dark:text-white mt-1">2 Active</div>
+          <div class="text-xs text-slate-600 dark:text-slate-300 mt-1.5">• Liyana Haryza binti Muhammad Sobri<br />• Mohamad 'Isa bin Ab Malik</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Principal Investigators (PI)</div>
+          <div class="text-xl font-mono font-extrabold text-ugm-maroon dark:text-ugm-gold mt-1">0 (2026) &rarr; 2 Leads</div>
+          <div class="text-xs text-slate-600 dark:text-slate-300 mt-1.5"><strong>Dr Alfatih &amp; Dr Muaadh</strong> appointed Faculty Lead Researchers for 2027.</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Research Collaborations</div>
+          <div class="text-2xl font-mono font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">3 Projects</div>
+          <div class="text-xs text-slate-600 dark:text-slate-300 mt-1.5">Includes 2 inter-university projects under UPTM internal grants.</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Awards &amp; Recognition</div>
+          <div class="text-2xl font-mono font-extrabold text-ugm-emerald dark:text-emerald-400 mt-1">1 Best Paper</div>
+          <div class="text-xs text-slate-600 dark:text-slate-300 mt-1.5">ICAR-T3 2025 Best Paper Award (Blended Learning Pedagogical Support).</div>
+        </div>
+      </div>
+
+      <!-- 3 Publication Repository Cards -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Publication Repository (2025–2026) &amp; 2027 Scopus/WoS Conversion Pipeline</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">All 3 active 2026 research projects scheduled for conversion into Scopus/WoS indexed journal manuscripts in 2027</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300">2027 Target: 14 Publications</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Publication 1 -->
+          <div class="rounded-2xl p-5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-ugm-gold text-slate-950">Best Paper Award</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300">CPCI pending verification</span>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white leading-snug mb-2">1. Sustaining Quality Education: Role of Pedagogical Support in Blended Learning for IPTS Students in Klang Valley</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mb-3"><strong>Authors:</strong> Suriza NoorFahmi binti Hashim, Zaliza binti Azan, Ashbie binti Mohamad, Intan Djelita binti Ali Hanafiah, <span class="underline decoration-ugm-maroon font-bold">Liyana Haryza binti Muhammad Sobri</span></p>
+            </div>
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-700 text-[11px] text-slate-500 dark:text-slate-400">
+              <strong>Platform:</strong> International Conference on Cross-Disciplinary Academic Research 2025 - Track 3 Advances in Humanities, Education, Teaching, Learning &amp; Arts (ICAR-T3 2025)
+            </div>
+          </div>
+
+          <!-- Publication 2 -->
+          <div class="rounded-2xl p-5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200">ICMC 2025</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300">CPCI pending verification</span>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white leading-snug mb-2">2. Sustaining Quality Education Through Blended Learning Pedagogy in Private Higher Education Institution</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mb-3"><strong>Authors:</strong> Suriza NoorFahmi Hashim, <span class="underline decoration-ugm-maroon font-bold">Liyana Haryza Muhammad Sobri</span>, Zaliza Azan, Ashbie Mohamad, Intan Djelita Ali Hanafiah, Siti Hasma Hajar Mat Zin</p>
+            </div>
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-700 text-[11px] text-slate-500 dark:text-slate-400">
+              <strong>Platform:</strong> The 4th International Conference on Management and Communication (ICMC 2025)
+            </div>
+          </div>
+
+          <!-- Publication 3 -->
+          <div class="rounded-2xl p-5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-ugm-maroon text-white">2026 AiDAS</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-indigo-100 text-indigo-900 dark:bg-indigo-950 dark:text-indigo-300">Scopus indexing pending verification</span>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white leading-snug mb-2">3. Leveraging Big Data Analytics through COSMIC Dashboard for Harmful Substances Awareness in Cosmetic Products</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mb-3"><strong>Authors:</strong> Nurul Balqis Badrul Hisham, Siti Zulaiha Ahmad, Khairul Anwar Sedek, <span class="underline decoration-ugm-maroon font-bold">Muhamad Isa Ab Malik</span></p>
+            </div>
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-700 text-[11px] text-slate-500 dark:text-slate-400">
+              <strong>Platform:</strong> 2026 7th International Conference on Artificial Intelligence and Data Sciences (AiDAS)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Networking & Mobility Panel -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4">Research Networking, Collaboration &amp; Mobility Panel</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div class="font-bold text-slate-900 dark:text-white mb-1 flex items-center justify-between">
+              <span>Joint Research (UPTM Grants)</span>
+              <span class="px-2 py-0.5 rounded font-mono bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">2 Projects</span>
+            </div>
+            <p class="text-slate-600 dark:text-slate-400">2 inter-university projects under Universiti Poly-Tech Malaysia [UPTM] internal grant as External Co-Researcher (Researcher: <strong>Liyana Haryza binti Muhammad Sobri</strong>).</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div class="font-bold text-slate-900 dark:text-white mb-1 flex items-center justify-between">
+              <span>Academic &amp; Scientific Bodies</span>
+              <span class="px-2 py-0.5 rounded font-mono bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 font-bold">MBOT &amp; FSSM</span>
+            </div>
+            <p class="text-slate-600 dark:text-slate-400"><strong>MBOT:</strong> 5 registered members (2 Ts., 3 GT). <strong>Forensic Science Society of Malaysia (FSSM):</strong> Active scientific society membership and research networking across 3 joint projects.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div class="font-bold text-slate-900 dark:text-white mb-1 flex items-center justify-between">
+              <span>Student Mobility (2026 &rarr; 2027)</span>
+              <span class="px-2 py-0.5 rounded font-mono bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold">2 Exchanges</span>
+            </div>
+            <p class="text-slate-600 dark:text-slate-400">Inbound: <strong>Lamis Neseruddin</strong> from Syria; Outbound: <strong>Misharab Shah</strong> to University Padang Indonesia. (2027 KPI Target: at least 2 inbound/outbound programmes).</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div class="font-bold text-slate-900 dark:text-white mb-1 flex items-center justify-between">
+              <span>Formal MoU / MoA Agreements</span>
+              <span class="px-2 py-0.5 rounded font-mono bg-rose-100 text-ugm-crimson dark:bg-rose-950 dark:text-red-300 font-bold">0 &rarr; 4 Target</span>
+            </div>
+            <p class="text-slate-600 dark:text-slate-400">No active MoU/MoA in 2026. <strong>2027 KPI Target: 4 active MoU/MoA</strong> activated through joint projects (industrial training, grants, visiting professors).</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div class="font-bold text-slate-900 dark:text-white mb-1 flex items-center justify-between">
+              <span>International Collaboration</span>
+              <span class="px-2 py-0.5 rounded font-mono bg-rose-100 text-ugm-crimson dark:bg-rose-950 dark:text-red-300 font-bold">0 Formal (2026)</span>
+            </div>
+            <p class="text-slate-600 dark:text-slate-400">No formal international research collaborations recorded in 2026; 2027 target initiates international co-authored Q1/Q2 publications.</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div class="font-bold text-slate-900 dark:text-white mb-1 flex items-center justify-between">
+              <span>Industry-Funded Research</span>
+              <span class="px-2 py-0.5 rounded font-mono bg-rose-100 text-ugm-crimson dark:bg-rose-950 dark:text-red-300 font-bold">0 Projects (2026)</span>
+            </div>
+            <p class="text-slate-600 dark:text-slate-400">Transition existing engagements (Les' Copaque, THULIJA Technologies) into funded industry research/consultancy projects in 2027.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: GAP ANALYSIS & 2027 CLOSURE ROADMAP                           -->
+    <!-- ===================================================================== -->
+    <div id="panel-gaps" class="tab-panel space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">2026–2027 Gap Analysis &amp; Closure Roadmap (14 Strategic Domains)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Workforce (5 rows), Infrastructure (4 rows), and Research &amp; Innovation (5 rows) with 2027 action plans</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button data-cat="ALL" class="gap-cat-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-ugm-maroon text-white">All (14)</button>
+            <button data-cat="Workforce" class="gap-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Workforce (5)</button>
+            <button data-cat="Infrastructure" class="gap-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Infrastructure (4)</button>
+            <button data-cat="Research & Innovation" class="gap-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Research &amp; Innovation (5)</button>
+            <select id="gapStatusFilter" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+              <option value="ALL">All Statuses</option>
+              <option value="Gap">Gap Only (10)</option>
+              <option value="Adequate">Adequate Only (4)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="gapGridContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 6: INTERACTIVE 2027 KPI SIMULATOR                                -->
+    <!-- ===================================================================== -->
+    <div id="panel-simulator" class="tab-panel space-y-6">
+      <!-- Scenario Preset Bar -->
+      <div class="bg-gradient-to-r from-ugm-navy via-slate-900 to-ugm-maroonDark text-white rounded-2xl p-6 border border-slate-800 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold uppercase tracking-wider bg-ugm-gold text-slate-950">Interactive 12-KRA Scenario Engine</span>
+            <span class="text-xs text-slate-300">HALA TUJU V1.4 Strategic Model</span>
+          </div>
+          <h3 class="text-xl font-extrabold">2027 Faculty KPI Target Achievement Simulator</h3>
+          <p class="text-xs text-slate-300 mt-0.5">Adjust any of the 12 KRA sliders across all 5 Strategic Pillars or apply a preset scenario to evaluate overall readiness, radar trajectory, and automated Priority Focus recommendations.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button onclick="applySimulatorPreset('baseline')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
+            2026 Actual Baseline
+          </button>
+          <button onclick="applySimulatorPreset('target')" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-ugm-gold hover:bg-amber-400 text-slate-950 shadow transition">
+            2027 Official Target (100%)
+          </button>
+          <button onclick="applySimulatorPreset('stretch')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-ugm-emerald hover:bg-emerald-500 text-white shadow transition">
+            2027 Stretch Excellence
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <!-- Left 7 Cols: All 12 KRA Sliders -->
+        <div class="xl:col-span-7 space-y-4">
+          <!-- Pillar 1 -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+              <h4 class="text-sm font-extrabold text-ugm-maroon dark:text-ugm-gold">Pillar 1: Academic and Graduate Excellence</h4>
+              <span id="badgeP1" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">100%</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>1. Employability (GE)</span>
+                  <span id="disp_ge" class="font-mono text-ugm-maroon dark:text-ugm-gold">70%</span>
+                </div>
+                <div class="text-[10px] font-mono text-slate-500 mb-2">2026: 60% • Target: 70%</div>
+                <input type="range" id="sim_ge" min="50" max="100" value="70" class="w-full" />
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>2. Graduate on Time</span>
+                  <span id="disp_got" class="font-mono text-ugm-maroon dark:text-ugm-gold">93%</span>
+                </div>
+                <div class="text-[10px] font-mono text-slate-500 mb-2">2026: 88% • Target: 93%</div>
+                <input type="range" id="sim_got" min="70" max="100" value="93" class="w-full" />
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>3. AI in Curriculum</span>
+                  <span id="disp_ai" class="font-mono text-ugm-maroon dark:text-ugm-gold">75%</span>
+                </div>
+                <div class="text-[10px] font-mono text-slate-500 mb-2">2026: 40% • Target: 75%</div>
+                <input type="range" id="sim_ai" min="20" max="100" value="75" class="w-full" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+              <h4 class="text-sm font-extrabold text-ugm-maroon dark:text-ugm-gold">Pillar 2: Research, Publication &amp; Innovation</h4>
+              <span id="badgeP2" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">100%</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>4. WoS / Scopus Pubs</span>
+                  <span id="disp_pub" class="font-mono text-ugm-maroon dark:text-ugm-gold">14 pubs</span>
+                </div>
+                <div class="text-[10px] font-mono text-slate-500 mb-2">2026: 3 • Target: 14</div>
+                <input type="range" id="sim_pub" min="0" max="25" value="14" class="w-full" />
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>5. Citations Impact</span>
+                  <span id="disp_cit" class="font-mono text-ugm-maroon dark:text-ugm-gold">5 citations</span>
+                </div>
+                <div class="text-[10px] font-mono text-slate-500 mb-2">2026: 0 • Target: 5</div>
+                <input type="range" id="sim_cit" min="0" max="30" value="5" class="w-full" />
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>6. Innovation / IP</span>
+                  <span id="disp_ip" class="font-mono text-ugm-maroon dark:text-ugm-gold">1 reg</span>
+                </div>
+                <div class="text-[10px] font-mono text-slate-500 mb-2">2026: 0 • Target: 1</div>
+                <input type="range" id="sim_ip" min="0" max="5" value="1" class="w-full" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillar 3 & Pillar 4 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+                <h4 class="text-sm font-extrabold text-ugm-maroon dark:text-ugm-gold">Pillar 3: Income &amp; Grant Generation</h4>
+                <span id="badgeP3" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">100%</span>
+              </div>
+              <div class="space-y-3">
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span>7. Research / Industry Grants</span>
+                    <span id="disp_grant" class="font-mono text-ugm-maroon dark:text-ugm-gold">1 grant</span>
+                  </div>
+                  <div class="text-[10px] font-mono text-slate-500 mb-2">2026: 0 • Target: 1 grant</div>
+                  <input type="range" id="sim_grant" min="0" max="5" value="1" class="w-full" />
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span>8. Faculty Income (RM)</span>
+                    <span id="disp_inc" class="font-mono text-ugm-maroon dark:text-ugm-gold">RM 10,000</span>
+                  </div>
+                  <div class="text-[10px] font-mono text-slate-500 mb-2">2026: RM 0 • Target: RM 10,000</div>
+                  <input type="range" id="sim_inc" min="0" max="50000" step="2500" value="10000" class="w-full" />
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+                <h4 class="text-sm font-extrabold text-ugm-maroon dark:text-ugm-gold">Pillar 4: Internationalisation &amp; Networking</h4>
+                <span id="badgeP4" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">100%</span>
+              </div>
+              <div class="space-y-3">
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span>9. Inbound/Outbound Mobility</span>
+                    <span id="disp_mob" class="font-mono text-ugm-maroon dark:text-ugm-gold">2 progs</span>
+                  </div>
+                  <div class="text-[10px] font-mono text-slate-500 mb-2">2026: 2 individuals • Target: 2 progs</div>
+                  <input type="range" id="sim_mob" min="0" max="10" value="2" class="w-full" />
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span>10. Active MoU / MoA</span>
+                    <span id="disp_mou" class="font-mono text-ugm-maroon dark:text-ugm-gold">4 active</span>
+                  </div>
+                  <div class="text-[10px] font-mono text-slate-500 mb-2">2026: 0 • Target: 4 MoU/MoA</div>
+                  <input type="range" id="sim_mou" min="0" max="10" value="4" class="w-full" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillar 5 -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+              <h4 class="text-sm font-extrabold text-ugm-maroon dark:text-ugm-gold">Pillar 5: Governance, Talent &amp; Infrastructure</h4>
+              <span id="badgeP5" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">100%</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>11. Lab Equipment &amp; Licences</span>
+                  <span id="disp_lab" class="font-mono text-ugm-maroon dark:text-ugm-gold">100%</span>
+                </div>
+                <div class="text-[10px] font-mono text-slate-500 mb-2">2026: 25% approved • Target: 100%</div>
+                <input type="range" id="sim_lab" min="0" max="100" step="5" value="100" class="w-full" />
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>12. Staff Training Hours</span>
+                  <span id="disp_trn" class="font-mono text-ugm-maroon dark:text-ugm-gold">90%</span>
+                </div>
+                <div class="text-[10px] font-mono text-slate-500 mb-2">2026: 70% • Target: 90%</div>
+                <input type="range" id="sim_trn" min="50" max="100" value="90" class="w-full" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Real-Time Analytics Output -->
+        <div class="xl:col-span-5 space-y-5">
+          <div class="bg-ugm-navy text-white rounded-2xl p-6 border border-slate-800 shadow-lg space-y-5">
+            <!-- Overall Readiness Gauge/Readout -->
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-ugm-gold">Overall Faculty Readiness Score</div>
+                <h4 class="text-lg font-extrabold">2027 KPI Target Attainment</h4>
+              </div>
+              <div class="text-right">
+                <div id="simOverallScore" class="text-4xl font-mono font-extrabold text-ugm-gold">100%</div>
+                <span id="simStatusBadge" class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">Target Achieved</span>
+              </div>
+            </div>
+
+            <!-- 5-Pillar Progress Bars -->
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-slate-300">Pillar 1: Academic &amp; Graduate Excellence</span><strong id="pBarVal1" class="font-mono">100%</strong></div>
+                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div id="pBarFill1" class="h-full bg-ugm-gold transition-all duration-200" style="width: 100%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-slate-300">Pillar 2: Research, Publication &amp; Innovation</span><strong id="pBarVal2" class="font-mono">100%</strong></div>
+                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div id="pBarFill2" class="h-full bg-ugm-crimson transition-all duration-200" style="width: 100%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-slate-300">Pillar 3: Income &amp; Grant Generation</span><strong id="pBarVal3" class="font-mono">100%</strong></div>
+                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div id="pBarFill3" class="h-full bg-ugm-emerald transition-all duration-200" style="width: 100%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-slate-300">Pillar 4: Internationalisation &amp; Networking</span><strong id="pBarVal4" class="font-mono">100%</strong></div>
+                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div id="pBarFill4" class="h-full bg-indigo-400 transition-all duration-200" style="width: 100%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-slate-300">Pillar 5: Governance, Talent &amp; Infrastructure</span><strong id="pBarVal5" class="font-mono">100%</strong></div>
+                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div id="pBarFill5" class="h-full bg-amber-300 transition-all duration-200" style="width: 100%"></div></div>
+              </div>
+            </div>
+
+            <!-- Live 5-Pillar Radar Chart -->
+            <div class="bg-slate-950/75 rounded-2xl p-4 border border-slate-800">
+              <div class="text-xs font-bold text-slate-300 mb-2 text-center">5-Pillar Radar Trajectory: Simulated vs. 2026 Baseline vs. 2027 Target</div>
+              <div class="h-64 relative">
+                <canvas id="kpiRadarChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Automated Bottleneck & Strategic Recommendation Panel -->
+            <div class="p-4 rounded-xl bg-slate-800/90 border border-slate-700 space-y-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-ugm-gold flex items-center gap-1.5">
+                <i data-lucide="alert-triangle" class="w-4 h-4"></i> Automated Bottleneck &amp; Priority Focus Advisory
+              </div>
+              <ul id="advisoryList" class="text-xs text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Executive Brief Modal -->
+  <div id="briefModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] font-mono font-extrabold uppercase tracking-widest text-ugm-maroon dark:text-ugm-gold">Universiti Geomatika Malaysia (DU059(W))</span>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">HALA TUJU V1.4 — Executive Strategic Brief</h3>
+        </div>
+        <button onclick="closeBriefModal()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-h-[65vh] overflow-y-auto custom-scroll pr-1">
+        <p><strong>1. Enrolment &amp; Active Portfolio (463 Students):</strong> As of 7 December 2026, FAMET records <strong>463 active students</strong> (259 Local FT, 203 International FT, 1 Local PT, 0 International PT) across 12 active academic programmes including <em>Master of Law Enforcement</em>.</p>
+        <p><strong>2. Graduate on Time (88% &rarr; 93%) &amp; Employability (60% &rarr; 70%):</strong> Overall GOT stands at <strong>88% (104/118)</strong>. Targeted HoD prerequisite subject monitoring addresses bottlenecks in Bachelor of Computer Science (46%) and BIT Cybersecurity (60%). Pipeline expansion includes <em>Master of Artificial Intelligence</em> and <em>PhD in Law Enforcement</em> (PA before 2027) alongside 3 NOSS TVET programmes.</p>
+        <p><strong>3. Workforce &amp; Research Clusters:</strong> 11 academic staff (8 FT, 3 PT; 3 PhD, 6 Master's, 2 Bachelor's) with 5 MBOT members (2 Ts., 3 GT) and FSSM membership. <strong>Dr Muhammad Alfatih</strong> and <strong>Dr Muaadh Alsoufi</strong> lead Research Clusters targeting <strong>14 WoS/Scopus publications</strong>, <strong>5 citations</strong>, and <strong>1 IP registration</strong>.</p>
+        <p><strong>4. Grants, Income &amp; Governance:</strong> 2027 KPIs target <strong>1 research/industry grant</strong>, <strong>RM 10,000</strong> income from short courses/consultancy, <strong>4 active MoUs/MoAs</strong>, at least <strong>2 inbound/outbound mobility programmes</strong>, and <strong>100% procurement/installation</strong> of approved critical lab equipment &amp; centralised software licences.</p>
+      </div>
+      <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+        <button onclick="closeBriefModal()" class="px-4 py-2 rounded-xl bg-ugm-maroon text-white text-xs font-bold">Close Brief</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // EXACT DATA FROM HALA TUJU V1_4.pptx (AS OF 7 DECEMBER 2026)
+    // =========================================================================
+    const kpi12Data = [
+      { no: 1, pillar: 'Pillar 1', pillarName: 'Academic and Graduate Excellence', kra: 'Graduate Employability (GE)', base: '60%', target: '70%', delta: '+10%', init: 'Industry bootcamp programmes, professional certifications & early career matching.' },
+      { no: 2, pillar: 'Pillar 1', pillarName: 'Academic and Graduate Excellence', kra: 'Graduate on Time (GOT)', base: '88% (104/118)', target: '93%', delta: '+5%', init: 'Early intervention for prerequisite subjects (bottleneck courses) & academic advisor guidance.' },
+      { no: 3, pillar: 'Pillar 1', pillarName: 'Academic and Graduate Excellence', kra: 'Technology & AI Integration in Curriculum', base: '40% of courses', target: '75% of courses', delta: '+35%', init: 'Syllabus review with the Industry Advisory Panel & Micro-credentials training.' },
+      { no: 4, pillar: 'Pillar 2', pillarName: 'Research, Publication & Innovation', kra: 'Indexed Publications (WoS / Scopus)', base: '3 publications', target: '14 publications', delta: '+11 pubs', init: 'Appoint Dr Alfatih & Dr Muaadh as faculty lead researcher. Research mentoring scheme (senior & junior lecturers) and intensive writing workshops.' },
+      { no: 5, pillar: 'Pillar 2', pillarName: 'Research, Publication & Innovation', kra: 'Citations & Research Impact', base: '0 citations', target: '5 citations', delta: '+5 citations', init: 'Encouraging publication in Q1/Q2 journals and research collaboration with international partners.' },
+      { no: 6, pillar: 'Pillar 2', pillarName: 'Research, Publication & Innovation', kra: 'Innovation Products / Intellectual Property (IP)', base: '0 registrations', target: '1 registration', delta: '+1 IP', init: 'Commercialisation of top Final Year Projects (FYP) and high-potential research.' },
+      { no: 7, pillar: 'Pillar 3', pillarName: 'Income & Grant Generation', kra: 'Research & Industry Grant Acquisition', base: '0 grants acquired', target: '1 research/industry grant', delta: '+1 grant', init: 'Internal peer-review of grant proposals & applications for industry matching grants.' },
+      { no: 8, pillar: 'Pillar 3', pillarName: 'Income & Grant Generation', kra: 'Faculty Income Generation (Endowment / Consultancy / Short Courses)', base: 'RM 0', target: 'RM 10,000', delta: '+RM 10,000', init: 'Organising paid professional training for industry & expert consultancy services.' },
+      { no: 9, pillar: 'Pillar 4', pillarName: 'Internationalisation & Industry Networking', kra: 'Student & Staff Mobility (Inbound/Outbound)', base: 'Inbound (Lamis Neseruddin) from Syria; Outbound (Misharab Shah) to University Padang Indonesia', target: 'At least 2 inbound/outbound programs', delta: '2 formal progs', init: 'Hybrid/virtual exchange programmes, summer school & industry mobility sponsorships.' },
+      { no: 10, pillar: 'Pillar 4', pillarName: 'Internationalisation & Industry Networking', kra: 'High-Impact Active Agreements (MoU / MoA)', base: 'No active MOU/MOA (0)', target: '4 MOU/MOA', delta: '+4 MoU/MoA', init: 'Activating existing MoUs through joint projects (industrial training, grants, visiting professors).' },
+      { no: 11, pillar: 'Pillar 5', pillarName: 'Governance, Talent & Infrastructure', kra: 'Facilities & Laboratory Upgrade', base: 'Proposal has been approved and budget has been allocated (25%)', target: '100% procurement and installation of approved critical laboratory equipment. Expand centralised software licences across departments/labs', delta: '+75% completion', init: 'Rescheduling procurement of critical laboratory equipment & expanding centralised software licences.' },
+      { no: 12, pillar: 'Pillar 5', pillarName: 'Governance, Talent & Infrastructure', kra: 'Staff Well-being & Development', base: '70% achieved training hours', target: '90% achieved training hours', delta: '+20%', init: 'More balanced distribution of administrative workloads & leadership/digital training.' }
+    ];
+
+    const enrolment12Data = [
+      { id: 1, level: 'Diploma', program: 'Diploma in Creative Multimedia', localFT: 11, intlFT: 11, localPT: 0, intlPT: 0, total: 22 },
+      { id: 2, level: 'Diploma', program: 'Diploma in Mass Communication', localFT: 0, intlFT: 0, localPT: 0, intlPT: 0, total: 0 },
+      { id: 3, level: 'Diploma', program: 'Diploma in Law Enforcement', localFT: 188, intlFT: 0, localPT: 0, intlPT: 0, total: 188 },
+      { id: 4, level: 'Diploma', program: 'Diploma in Computer Science', localFT: 8, intlFT: 0, localPT: 0, intlPT: 0, total: 8 },
+      { id: 5, level: 'Bachelor', program: 'Bachelor of Law Enforcement', localFT: 48, intlFT: 0, localPT: 1, intlPT: 0, total: 49 },
+      { id: 6, level: 'Bachelor', program: 'Bachelor of Computer Science', localFT: 19, intlFT: 0, localPT: 0, intlPT: 0, total: 91 },
+      { id: 7, level: 'Bachelor', program: 'Bachelor of Information Technology (Cybersecurity)', localFT: 17, intlFT: 2, localPT: 0, intlPT: 0, total: 73 },
+      { id: 8, level: 'Bachelor', program: 'Bachelor of Information Technology (ODL)', localFT: 1, intlFT: 0, localPT: 0, intlPT: 0, total: 1 },
+      { id: 9, level: 'Postgrad', program: 'Master of Law Enforcement', localFT: 0, intlFT: 0, localPT: 0, intlPT: 0, total: 0 },
+      { id: 10, level: 'Postgrad', program: 'Master of Information Technology', localFT: 1, intlFT: 3, localPT: 0, intlPT: 0, total: 31 },
+      { id: 11, level: 'Postgrad', program: 'Master of Data Science', localFT: 0, intlFT: 0, localPT: 0, intlPT: 0, total: 0 },
+      { id: 12, level: 'Postgrad', program: 'PhD Information Technology (ODL)', localFT: 0, intlFT: 0, localPT: 0, intlPT: 0, total: 0 }
+    ];
+
+    const workforce11Data = [
+      { no: 1, name: 'Dr Muhammad Alfatih Muddathir Abdelrahim', qual: 'PhD', status: 'Full Time', badge: 'Faculty Lead Researcher (2027)', tag: 'Research' },
+      { no: 2, name: 'Dr Muaadh Alsoufi', qual: 'PhD', status: 'Full Time', badge: 'Faculty Lead Researcher (2027)', tag: 'Research' },
+      { no: 3, name: 'Dr. Suthan A/L Panchadcharam', qual: 'PhD', status: 'Part Time', badge: 'MBOT Ts. - Information & Communication Technology (IT)', tag: 'Ts.' },
+      { no: 4, name: 'Assoc. Prof. Ts. Noor Asiah binti Rashid', qual: "Master's Degree", status: 'Full Time', badge: 'MBOT Ts. - Information & Communication Technology (IT)', tag: 'Ts.' },
+      { no: 5, name: 'Velarance bin Paul', qual: "Master's Degree", status: 'Full Time', badge: '-', tag: 'NONE' },
+      { no: 6, name: 'Nur Diana binti Jamal Abd Nazam', qual: "Master's Degree", status: 'Full Time', badge: '-', tag: 'NONE' },
+      { no: 7, name: "Mohamad 'Isa bin Ab Malik", qual: "Master's Degree", status: 'Full Time', badge: 'MBOT GT - IT • Active Researcher', tag: 'GT_RES' },
+      { no: 8, name: 'Asnita binti Hashim', qual: "Master's Degree", status: 'Part Time', badge: 'MBOT GT - Information & Communication Technology (IT)', tag: 'GT' },
+      { no: 9, name: 'Amir Shariffudin', qual: "Master's Degree", status: 'Part Time', badge: '-', tag: 'NONE' },
+      { no: 10, name: 'Liyana Haryza binti Muhammad Sobri', qual: 'Bachelor Degree', status: 'Full Time', badge: 'MBOT GT - Chemical Technology (CM) • Active Researcher', tag: 'GT_RES' },
+      { no: 11, name: 'Nurhafika binti Muhamad Harudin', qual: 'Bachelor Degree', status: 'Full Time', badge: '-', tag: 'NONE' }
+    ];
+
+    const gap14Data = [
+      { cat: 'Workforce', area: 'Academic Staff Capacity', status: 'Gap', baseline: 'Core full-time (8) and part-time (3) lecturers cover all scheduled courses and supervision.', gap: 'High reliance on part-time lecturers; student-to-full-time-staff ratio needs improvement for SETARA Tier 5/6 readiness.', plan: 'Recruit full-time academic staff to reduce part-time teaching load and optimize staff-to-student ratio.' },
+      { cat: 'Workforce', area: 'Academic Qualifications', status: 'Adequate', baseline: "Majority of academic staff meet minimum MQA qualification requirements (Master's/PhD) for their teaching levels.", gap: 'Meets baseline MQA standards, though PhD percentage (27.3%) can be strengthened for higher SETARA scoring.', plan: "Sponsor/encourage Master's-qualified lecturers to enroll in PhD programmes." },
+      { cat: 'Workforce', area: 'Professional & Industry Expertise', status: 'Gap', baseline: "5 staff registered with MBOT (2 Ts., 3 GT); 1 FSSM member; 3 industry sharing engagements (Les' Copaque, THULIJA, TOKENLAT AI).", gap: 'Limited proportion of staff holding full professional titles (Ts. / Ir.) and 0 formal Staff Industrial Attachments.', plan: 'Upgrade 3 MBOT GT staff to Ts. status and place staff on formal industrial attachments in 2027.' },
+      { cat: 'Workforce', area: 'Research & Academic Recognition', status: 'Gap', baseline: '2 active researchers participating as Co-Researchers in 3 joint projects (including UPTM); 1 Best Paper Award (2026).', gap: '0 staff leading research as Principal Investigator (PI), 0 external/FRGS grants, and limited Scopus/WoS indexed publications.', plan: 'Submit internal/FRGS grant proposals as PI and target Scopus/WoS indexed publications in 2027.' },
+      { cat: 'Workforce', area: 'Technical & Lab Support Staff', status: 'Gap', baseline: 'Dedicated lab technicians and IT support staff manage daily practical sessions and equipment maintenance.', gap: 'Shortage of specialized technical staff for advanced software/AI labs and limited formal upskilling certifications.', plan: 'Appoint specialized lab/IT technician and conduct advanced technical certification training for existing support staff.' },
+      { cat: 'Infrastructure', area: 'Classrooms', status: 'Adequate', baseline: 'Existing classrooms are functional, meet capacity requirements, and support baseline programme delivery.', gap: 'Meets MQA baseline seating and audio-visual requirements; minor smart-classroom upgrades optional.', plan: 'Maintain existing facilities and progressively upgrade AV/smart-board interactivity for hybrid delivery.' },
+      { cat: 'Infrastructure', area: 'Computer Laboratories', status: 'Gap', baseline: 'Computer labs are available and operational for scheduled practical sessions.', gap: 'Aging workstation hardware specifications (insufficient RAM/GPU for AI, big data, and multimedia/storyboarding workloads) and limited open-access lab hours.', plan: 'Upgrade lab workstations to high-performance specs (GPU/RAM) and extend lab operating hours for student project work.' },
+      { cat: 'Infrastructure', area: 'Software', status: 'Gap', baseline: 'Core teaching software is installed and available for basic classroom and lab activities.', gap: 'Limited specialized industry-standard software licenses (AI/data analytics, animation/storyboarding, and cloud development suites) and reliance on free/trial versions.', plan: 'Procure institutional academic licenses for industry-aligned tools.' },
+      { cat: 'Infrastructure', area: 'Learning Resources', status: 'Gap', baseline: 'Learning Management System (LMS) and core digital resources are operational for students and lecturers.', gap: 'Limited institutional subscriptions to indexed research databases (Scopus/WoS/IEEE) and interactive AI-enabled digital learning modules.', plan: 'Expand e-library database subscriptions to support staff/student research and integrate interactive digital modules into the LMS.' },
+      { cat: 'Research & Innovation', area: 'Active Researchers & Principal Investigators (PI)', status: 'Gap', baseline: "2 active researchers (Liyana Haryza binti Muhammad Sobri, Mohamad 'Isa bin Ab Malik); 0 staff serving as Principal Investigator (PI).", gap: 'Low faculty-wide research participation rate and 0 PI-led projects (staff currently participate solely as Co-Researchers).', plan: 'Mentor and support academic staff to submit internal/external grant applications as Principal Investigators (PIs) in 2027.' },
+      { cat: 'Research & Innovation', area: 'Research Collaborations & Joint Projects', status: 'Adequate', baseline: '3 active research collaborations (including 2 inter-university projects under UPTM internal grants as External Co-Researcher).', gap: 'Strong inter-institutional participation, though 0 formal MoUs/MoAs underpin these linkages yet.', plan: 'Formalize 1–2 Research MoUs/MoAs and expand joint research projects to active studies.' },
+      { cat: 'Research & Innovation', area: 'Research Recognition & Output', status: 'Adequate', baseline: '1 Best Paper Award (Sustaining Quality Education: Role of Pedagogical Support in Blended Learning for IPTS Students in Klang Valley).', gap: 'Good conference recognition, but higher-tier Scopus/WoS indexed journal publications need expansion.', plan: 'Convert all 3 active 2026 research projects into Scopus/WoS indexed journal manuscripts for submission in 2027.' },
+      { cat: 'Research & Innovation', area: 'International & Industry Research Linkages', status: 'Gap', baseline: '0 formal international research collaborations; 0 formal industry-funded research projects.', gap: "Existing industry engagements (Les' Copaque, THULIJA) have not yet transitioned into funded research or co-publications.", plan: 'Initiate 1 international co-authored publication and 1 industry-funded research/consultancy project with existing partners.' },
+      { cat: 'Research & Innovation', area: 'Academic Networking & Research Mobility', status: 'Gap', baseline: 'MBOT: 5 members (2 Ts., 3 GT); FSSM: Active society membership; 0 research mobility exchanges.', gap: 'Active professional/academic body memberships, but 0 outgoing/incoming visiting researchers or research attachments.', plan: 'Facilitate 1 staff/student research attachment or visiting scholar exchange and expand editorial/reviewer appointments.' }
+    ];
+
+    // =========================================================================
+    // VIEW SWITCHING & THEME LOGIC
+    // =========================================================================
+    const viewSubtitles = {
+      overview: 'View 1: Executive Overview, 5 Strategic Pillars, 12 KRAs, and 2027 Implementation Priority Focus.',
+      students: 'View 2: Student Enrollment (463 Total), GOT Bottleneck Alerts, PTPTN Rates & 12-Programme Portfolio.',
+      workforce: 'View 3: 11-Staff Directory, Qualifications, MBOT Certifications (2 Ts., 3 GT) & SETARA Baseline.',
+      research: 'View 4: Researcher Performance, 2025–2026 Publications Repository, UPTM Grants & International Mobility.',
+      gaps: 'View 5: 2026–2027 Gap Analysis & Closure Roadmap Across Workforce, Infrastructure & Research.',
+      simulator: 'View 6: Interactive 2027 KPI Simulator — Model All 12 KRAs with Real-Time Radar & Bottleneck Advisories.'
+    };
+
+    let charts = {};
+
+    function activateTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + tabId).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        if (b.dataset.tab === tabId) {
+          b.classList.add('active', 'bg-ugm-maroon', 'text-white', 'shadow-sm');
+          b.classList.remove('text-slate-300', 'hover:bg-slate-800');
+        } else {
+          b.classList.remove('active', 'bg-ugm-maroon', 'text-white', 'shadow-sm');
+          b.classList.add('text-slate-300', 'hover:bg-slate-800');
+        }
+      });
+
+      document.getElementById('activeViewSubtitle').textContent = viewSubtitles[tabId];
+      setTimeout(() => {
+        Object.values(charts).forEach(ch => { if (ch && typeof ch.resize === 'function') ch.resize(); });
+      }, 35);
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeLabel').textContent = isDark ? 'Dark Mode' : 'Light Mode';
+      updateChartsTheme();
+    });
+
+    function openBriefModal() { document.getElementById('briefModal').classList.remove('hidden'); }
+    function closeBriefModal() { document.getElementById('briefModal').classList.add('hidden'); }
+
+    // =========================================================================
+    // VIEW 1: MASTER STRATEGIC MATRIX RENDERER
+    // =========================================================================
+    let selectedPillar = 'ALL';
+    function renderMasterKpis() {
+      const q = document.getElementById('kpiSearchInput').value.toLowerCase();
+      const filtered = kpi12Data.filter(item => {
+        const pMatch = selectedPillar === 'ALL' || item.pillar === selectedPillar;
+        const qMatch = !q || item.kra.toLowerCase().includes(q) || item.init.toLowerCase().includes(q) || item.pillarName.toLowerCase().includes(q);
+        return pMatch && qMatch;
+      });
+
+      document.getElementById('masterKpiBody').innerHTML = filtered.map(r => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+          <td class="py-3 px-3 font-mono text-xs text-slate-500">${r.no}</td>
+          <td class="py-3 px-3 font-bold text-ugm-maroon dark:text-ugm-gold whitespace-nowrap">${r.pillar}: ${r.pillarName}</td>
+          <td class="py-3 px-3 font-bold text-slate-900 dark:text-white">${r.kra}</td>
+          <td class="py-3 px-3 text-slate-600 dark:text-slate-400">${r.base}</td>
+          <td class="py-3 px-3 font-extrabold text-ugm-emerald dark:text-emerald-400">${r.target}</td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded font-mono text-[11px] font-bold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300 whitespace-nowrap">${r.delta}</span></td>
+          <td class="py-3 px-3 text-slate-600 dark:text-slate-300">${r.init}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.querySelectorAll('.pillar-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pillar-btn').forEach(b => {
+          b.classList.remove('active', 'bg-ugm-maroon', 'text-white');
+          b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        });
+        btn.classList.add('active', 'bg-ugm-maroon', 'text-white');
+        btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        selectedPillar = btn.dataset.pillar;
+        renderMasterKpis();
+      });
+    });
+    document.getElementById('kpiSearchInput').addEventListener('input', renderMasterKpis);
+
+    // =========================================================================
+    // VIEW 2: STUDENT ENROLLMENT TABLE RENDERER
+    // =========================================================================
+    function renderEnrolmentTable() {
+      const q = document.getElementById('enrolmentSearch').value.toLowerCase();
+      const lvl = document.getElementById('levelFilter').value;
+
+      const filtered = enrolment12Data.filter(item => {
+        const matchQ = !q || item.program.toLowerCase().includes(q);
+        const matchL = lvl === 'ALL' || item.level === lvl;
+        return matchQ && matchL;
+      });
+
+      const rowsHtml = filtered.map(r => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2.5 px-4 text-xs text-slate-500">${r.id}</td>
+          <td class="py-2.5 px-4 font-sans font-semibold text-slate-900 dark:text-white">${r.program}</td>
+          <td class="py-2.5 px-4 text-right">${r.localFT}</td>
+          <td class="py-2.5 px-4 text-right font-semibold text-ugm-amber dark:text-amber-400">${r.intlFT}</td>
+          <td class="py-2.5 px-4 text-right">${r.localPT}</td>
+          <td class="py-2.5 px-4 text-right">${r.intlPT}</td>
+          <td class="py-2.5 px-4 text-right font-extrabold text-slate-900 dark:text-white">${r.total}</td>
+        </tr>
+      `).join('');
+
+      const totalFooter = `
+        <tr class="bg-slate-100 dark:bg-slate-800 font-extrabold text-slate-900 dark:text-white">
+          <td class="py-3 px-4">—</td>
+          <td class="py-3 px-4 font-sans">GRAND TOTAL FACULTY ENROLMENT (AS OF 7 DEC 2026)</td>
+          <td class="py-3 px-4 text-right">259</td>
+          <td class="py-3 px-4 text-right text-ugm-amber dark:text-amber-400">203</td>
+          <td class="py-3 px-4 text-right">1</td>
+          <td class="py-3 px-4 text-right">0</td>
+          <td class="py-3 px-4 text-right text-ugm-maroon dark:text-ugm-gold">463</td>
+        </tr>
+      `;
+      document.getElementById('enrolmentTableBody').innerHTML = rowsHtml + totalFooter;
+    }
+
+    document.getElementById('enrolmentSearch').addEventListener('input', renderEnrolmentTable);
+    document.getElementById('levelFilter').addEventListener('change', renderEnrolmentTable);
+
+    // =========================================================================
+    // VIEW 3: 11-STAFF DIRECTORY RENDERER
+    // =========================================================================
+    function renderStaffDirectory() {
+      const q = document.getElementById('staffSearchInput').value.toLowerCase();
+      const qual = document.getElementById('qualFilter').value;
+      const status = document.getElementById('statusFilter').value;
+      const cred = document.getElementById('credFilter').value;
+
+      const filtered = workforce11Data.filter(w => {
+        const matchQ = !q || w.name.toLowerCase().includes(q) || w.badge.toLowerCase().includes(q);
+        const matchQual = qual === 'ALL' || w.qual.includes(qual);
+        const matchStatus = status === 'ALL' || w.status === status;
+        const matchCred =
+          cred === 'ALL' ||
+          (cred === 'Ts.' && w.tag === 'Ts.') ||
+          (cred === 'GT' && (w.tag === 'GT' || w.tag === 'GT_RES')) ||
+          (cred === 'Research' && (w.tag === 'Research' || w.tag === 'GT_RES'));
+        return matchQ && matchQual && matchStatus && matchCred;
+      });
+
+      document.getElementById('staffDirectoryBody').innerHTML = filtered.map(w => {
+        let certBadge = `<span class="text-xs text-slate-400">-</span>`;
+        if (w.tag === 'Ts.') {
+          certBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300">${w.badge}</span>`;
+        } else if (w.tag === 'GT' || w.tag === 'GT_RES') {
+          certBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-ugm-maroon dark:bg-red-950 dark:text-red-300">${w.badge}</span>`;
+        } else if (w.tag === 'Research') {
+          certBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">${w.badge}</span>`;
+        }
+
+        const empBadge = w.status === 'Full Time'
+          ? `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Full Time</span>`
+          : `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300">Part Time</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+            <td class="py-3 px-4 font-mono text-xs text-slate-500">${w.no}</td>
+            <td class="py-3 px-4 font-bold text-slate-900 dark:text-white">${w.name}</td>
+            <td class="py-3 px-4">${w.qual}</td>
+            <td class="py-3 px-4">${empBadge}</td>
+            <td class="py-3 px-4">${certBadge}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    ['staffSearchInput', 'qualFilter', 'statusFilter', 'credFilter'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderStaffDirectory);
+      document.getElementById(id).addEventListener('change', renderStaffDirectory);
+    });
+
+    // =========================================================================
+    // VIEW 5: GAP ANALYSIS RENDERER (ALL 14 ROWS)
+    // =========================================================================
+    let activeGapCategory = 'ALL';
+    function renderGapGrid() {
+      const statusVal = document.getElementById('gapStatusFilter').value;
+      const filtered = gap14Data.filter(g => {
+        const cMatch = activeGapCategory === 'ALL' || g.cat === activeGapCategory;
+        const sMatch = statusVal === 'ALL' || g.status === statusVal;
+        return cMatch && sMatch;
+      });
+
+      document.getElementById('gapGridContainer').innerHTML = filtered.map(g => {
+        const badge = g.status === 'Gap'
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-ugm-crimson dark:bg-rose-950 dark:text-red-300">Gap</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Adequate</span>`;
+        return `
+          <div class="rounded-2xl p-5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-ugm-maroon dark:text-ugm-gold">${g.cat}</span>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white">${g.area}</h4>
+              </div>
+              ${badge}
+            </div>
+            <div class="text-xs space-y-2">
+              <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <strong class="text-slate-700 dark:text-slate-300 block mb-0.5">2026 Baseline:</strong>
+                <span class="text-slate-600 dark:text-slate-400">${g.baseline}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/70 dark:border-rose-900/40">
+                <strong class="text-rose-800 dark:text-red-300 block mb-0.5">Identified Gap:</strong>
+                <span class="text-slate-700 dark:text-slate-300">${g.gap}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/40">
+                <strong class="text-emerald-800 dark:text-emerald-300 block mb-0.5">2027 Closure Plan:</strong>
+                <span class="text-slate-700 dark:text-slate-300">${g.plan}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.gap-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.gap-cat-btn').forEach(b => {
+          b.classList.remove('active', 'bg-ugm-maroon', 'text-white');
+          b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        });
+        btn.classList.add('active', 'bg-ugm-maroon', 'text-white');
+        btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        activeGapCategory = btn.dataset.cat;
+        renderGapGrid();
+      });
+    });
+    document.getElementById('gapStatusFilter').addEventListener('change', renderGapGrid);
+
+    // =========================================================================
+    // CHART.JS INITIALIZATION & THEME UPDATES
+    // =========================================================================
+    function getPalette() {
+      const dark = document.documentElement.classList.contains('dark');
+      return {
+        text: dark ? '#CBD5E1' : '#334155',
+        grid: dark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(148, 163, 184, 0.25)'
+      };
+    }
+
+    function initAllCharts() {
+      const pal = getPalette();
+
+      // 1. View 1: Grouped Bar Chart (Percentage KRAs: 2026 Baseline vs. 2027 Targets)
+      charts.overview = new Chart(document.getElementById('overviewComparisonChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Graduate Employability', 'Graduate on Time (GOT)', 'AI in Curriculum', 'Staff Training', 'Lab & Licences'],
+          datasets: [
+            { label: '2026 Baseline (%)', data: [60, 88, 40, 70, 25], backgroundColor: '#94A3B8', borderRadius: 6 },
+            { label: '2027 Target (%)', data: [70, 93, 75, 90, 100], backgroundColor: '#7A1C1C', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: pal.text, font: { size: 11, weight: '600' } } } },
+          scales: {
+            x: { ticks: { color: pal.text, font: { size: 10 } }, grid: { display: false } },
+            y: { max: 110, ticks: { color: pal.text }, grid: { color: pal.grid } }
+          }
+        }
+      });
+
+      // 2. View 2: Horizontal Stacked Bar Chart of Enrollment
+      charts.enrolment = new Chart(document.getElementById('enrolmentStackedChart'), {
+        type: 'bar',
+        data: {
+          labels: enrolment12Data.map(p => p.program),
+          datasets: [
+            { label: 'Local (FT)', data: enrolment12Data.map(p => p.localFT), backgroundColor: '#7A1C1C', borderRadius: 3 },
+            { label: 'International (FT)', data: enrolment12Data.map(p => p.intlFT), backgroundColor: '#C59B27', borderRadius: 3 },
+            { label: 'Local (PT)', data: enrolment12Data.map(p => p.localPT), backgroundColor: '#0F172A', borderRadius: 3 }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: pal.text, font: { size: 11 } } } },
+          scales: {
+            x: { stacked: true, ticks: { color: pal.text, font: { size: 10 } }, grid: { color: pal.grid } },
+            y: { stacked: true, ticks: { color: pal.text, font: { size: 10 } }, grid: { display: false } }
+          }
+        }
+      });
+
+      // 3. View 2: Cohort Composition Doughnut
+      charts.cohort = new Chart(document.getElementById('cohortSplitChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Local FT (259)', 'International FT (203)', 'Local PT (1)'],
+          datasets: [{ data: [259, 203, 1], backgroundColor: ['#7A1C1C', '#C59B27', '#475569'], borderWidth: 0 }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: { legend: { position: 'bottom', labels: { color: pal.text, font: { size: 11 } } } }
+        }
+      });
+
+      // 4. View 2: GOT 2026 Distribution Chart
+      charts.got = new Chart(document.getElementById('gotComparisonChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Dip. Law Enf.', 'Dip. Creative MM', 'Bach. Comp. Sci.', 'BIT (Cybersec)', 'Master IT'],
+          datasets: [
+            { label: '2026 GOT (%)', data: [93, 100, 46, 60, 100], backgroundColor: ['#059669', '#059669', '#DC2626', '#D97706', '#059669'], borderRadius: 6 },
+            { label: '2027 Target (93%)', data: [93, 93, 93, 93, 93], type: 'line', borderColor: '#7A1C1C', borderDash: [5, 5], pointRadius: 0, fill: false }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: pal.text, font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: pal.text, font: { size: 10 } }, grid: { display: false } },
+            y: { max: 110, ticks: { color: pal.text }, grid: { color: pal.grid } }
+          }
+        }
+      });
+
+      // 5. View 3: Academic Qualification Donut
+      charts.qual = new Chart(document.getElementById('qualDonutChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['PhD (3)', "Master's Degree (6)", 'Bachelor Degree (2)'],
+          datasets: [{ data: [3, 6, 2], backgroundColor: ['#7A1C1C', '#C59B27', '#475569'], borderWidth: 0 }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: { legend: { position: 'bottom', labels: { color: pal.text, font: { size: 11 } } } }
+        }
+      });
+
+      // 6. View 3: Employment Status Donut
+      charts.emp = new Chart(document.getElementById('empDonutChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Full Time (8)', 'Part Time (3)'],
+          datasets: [{ data: [8, 3], backgroundColor: ['#059669', '#94A3B8'], borderWidth: 0 }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: { legend: { position: 'bottom', labels: { color: pal.text, font: { size: 11 } } } }
+        }
+      });
+
+      // 7. View 6: Live 5-Pillar Radar Chart
+      charts.radar = new Chart(document.getElementById('kpiRadarChart'), {
+        type: 'radar',
+        data: {
+          labels: ['P1: Academic', 'P2: Research', 'P3: Income/Grants', 'P4: Intl/MoU', 'P5: Governance/Lab'],
+          datasets: [
+            {
+              label: 'Simulated 2027',
+              data: [100, 100, 100, 100, 100],
+              backgroundColor: 'rgba(197, 155, 39, 0.28)',
+              borderColor: '#C59B27',
+              pointBackgroundColor: '#C59B27',
+              borderWidth: 2.5
+            },
+            {
+              label: '2027 Official Target',
+              data: [100, 100, 100, 100, 100],
+              backgroundColor: 'rgba(5, 150, 105, 0.08)',
+              borderColor: '#059669',
+              borderDash: [4, 4],
+              pointRadius: 2,
+              borderWidth: 1.5
+            },
+            {
+              label: '2026 Baseline',
+              data: [78, 7, 0, 50, 51],
+              backgroundColor: 'rgba(148, 163, 184, 0.16)',
+              borderColor: '#94A3B8',
+              pointRadius: 2,
+              borderWidth: 1.5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#CBD5E1', font: { size: 10, weight: '600' }, boxWidth: 12 }
+            }
+          },
+          scales: {
+            r: {
+              min: 0,
+              max: 125,
+              ticks: { display: false },
+              grid: { color: 'rgba(148, 163, 184, 0.22)' },
+              angleLines: { color: 'rgba(148, 163, 184, 0.22)' },
+              pointLabels: { color: '#E2E8F0', font: { size: 10, weight: '600' } }
+            }
+          }
+        }
+      });
+    }
+
+    function updateChartsTheme() {
+      const pal = getPalette();
+      Object.values(charts).forEach(ch => {
+        if (!ch || ch === charts.radar) return;
+        if (ch.options.plugins?.legend?.labels) ch.options.plugins.legend.labels.color = pal.text;
+        if (ch.options.scales?.x) {
+          if (ch.options.scales.x.ticks) ch.options.scales.x.ticks.color = pal.text;
+          if (ch.options.scales.x.grid && ch.options.scales.x.grid.display !== false) ch.options.scales.x.grid.color = pal.grid;
+        }
+        if (ch.options.scales?.y) {
+          if (ch.options.scales.y.ticks) ch.options.scales.y.ticks.color = pal.text;
+          if (ch.options.scales.y.grid && ch.options.scales.y.grid.display !== false) ch.options.scales.y.grid.color = pal.grid;
+        }
+        ch.update();
+      });
+    }
+
+    // =========================================================================
+    // VIEW 6: INTERACTIVE 2027 KPI SIMULATOR ENGINE
+    // =========================================================================
+    function runKpiSimulation() {
+      const ge = Number(document.getElementById('sim_ge').value);
+      const got = Number(document.getElementById('sim_got').value);
+      const ai = Number(document.getElementById('sim_ai').value);
+      const pub = Number(document.getElementById('sim_pub').value);
+      const cit = Number(document.getElementById('sim_cit').value);
+      const ip = Number(document.getElementById('sim_ip').value);
+      const grant = Number(document.getElementById('sim_grant').value);
+      const inc = Number(document.getElementById('sim_inc').value);
+      const mob = Number(document.getElementById('sim_mob').value);
+      const mou = Number(document.getElementById('sim_mou').value);
+      const lab = Number(document.getElementById('sim_lab').value);
+      const trn = Number(document.getElementById('sim_trn').value);
+
+      document.getElementById('disp_ge').textContent = ge + '%';
+      document.getElementById('disp_got').textContent = got + '%';
+      document.getElementById('disp_ai').textContent = ai + '%';
+      document.getElementById('disp_pub').textContent = pub + (pub === 1 ? ' pub' : ' pubs');
+      document.getElementById('disp_cit').textContent = cit + (cit === 1 ? ' citation' : ' citations');
+      document.getElementById('disp_ip').textContent = ip + (ip === 1 ? ' reg' : ' regs');
+      document.getElementById('disp_grant').textContent = grant + (grant === 1 ? ' grant' : ' grants');
+      document.getElementById('disp_inc').textContent = 'RM ' + inc.toLocaleString();
+      document.getElementById('disp_mob').textContent = mob + (mob === 1 ? ' prog' : ' progs');
+      document.getElementById('disp_mou').textContent = mou + ' active';
+      document.getElementById('disp_lab').textContent = lab + '%';
+      document.getElementById('disp_trn').textContent = trn + '%';
+
+      const norm = (val, target) => Math.min(125, Math.round((val / target) * 100));
+      const p1 = Math.round((norm(ge, 70) + norm(got, 93) + norm(ai, 75)) / 3);
+      const p2 = Math.round((norm(pub, 14) + norm(cit, 5) + norm(ip, 1)) / 3);
+      const p3 = Math.round((norm(grant, 1) + norm(inc, 10000)) / 2);
+      const p4 = Math.round((norm(mob, 2) + norm(mou, 4)) / 2);
+      const p5 = Math.round((norm(lab, 100) + norm(trn, 90)) / 2);
+
+      const overall = Math.round((p1 + p2 + p3 + p4 + p5) / 5);
+
+      [
+        ['badgeP1', 'pBarVal1', 'pBarFill1', p1],
+        ['badgeP2', 'pBarVal2', 'pBarFill2', p2],
+        ['badgeP3', 'pBarVal3', 'pBarFill3', p3],
+        ['badgeP4', 'pBarVal4', 'pBarFill4', p4],
+        ['badgeP5', 'pBarVal5', 'pBarFill5', p5]
+      ].forEach(([bId, vId, fId, score]) => {
+        document.getElementById(bId).textContent = score + '%';
+        document.getElementById(vId).textContent = score + '%';
+        document.getElementById(fId).style.width = Math.min(100, score) + '%';
+      });
+
+      document.getElementById('simOverallScore').textContent = overall + '%';
+      const badgeEl = document.getElementById('simStatusBadge');
+      if (overall > 105) {
+        badgeEl.textContent = 'Stretch Excellence';
+        badgeEl.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/25 text-emerald-300 border border-emerald-400/50';
+      } else if (overall >= 95) {
+        badgeEl.textContent = 'Target Achieved';
+        badgeEl.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+      } else if (overall >= 60) {
+        badgeEl.textContent = 'In Progress';
+        badgeEl.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40';
+      } else {
+        badgeEl.textContent = '2026 Baseline Level';
+        badgeEl.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-400/40';
+      }
+
+      if (charts.radar) {
+        charts.radar.data.datasets[0].data = [p1, p2, p3, p4, p5];
+        charts.radar.update();
+      }
+
+      const advisories = [];
+      if (got < 93) advisories.push(`<strong>Priority Focus 1 — Targeted Academic Recovery (GOT ${got}% vs. 93%):</strong> Establish HoD KPIs to monitor passing rates of critical prerequisite bottleneck subjects (Bachelor of Computer Science 46%, BIT Cybersecurity 60%) every semester.`);
+      if (ge < 70) advisories.push(`<strong>Graduate Employability (${ge}% vs. 70%):</strong> Run industry bootcamp programmes, professional certifications & early career matching.`);
+      if (ai < 75) advisories.push(`<strong>AI in Curriculum (${ai}% vs. 75%):</strong> Conduct syllabus review with Industry Advisory Panel & Micro-credentials training.`);
+      if (pub < 14 || cit < 5) advisories.push(`<strong>Priority Focus 2 — Research Clusters (${pub}/14 Pubs, ${cit}/5 Citations):</strong> Mobilize Dr Alfatih & Dr Muaadh as faculty lead researchers using group-based KPIs, senior-junior mentoring & Q1/Q2 writing workshops.`);
+      if (ip < 1) advisories.push(`<strong>Innovation / IP (${ip} vs. 1):</strong> Commercialise top Final Year Projects (FYP) and high-potential faculty research.`);
+      if (grant < 1 || inc < 10000) advisories.push(`<strong>Priority Focus 3 — Monetizing Expertise (${grant}/1 Grant, RM ${inc.toLocaleString()}/RM 10,000):</strong> Leverage faculty labs and lecturer expertise to run paid external upskilling/reskilling short courses, consultancy & matching grant bids.`);
+      if (mob < 2 || mou < 4) advisories.push(`<strong>Internationalisation (${mob}/2 Mobility, ${mou}/4 MoU/MoA):</strong> Activate MoUs via joint industrial training, grants, visiting professors & hybrid/COIL student exchanges.`);
+      if (lab < 100 || trn < 90) advisories.push(`<strong>Governance & Infrastructure (${lab}% Lab, ${trn}% Training):</strong> Complete 100% procurement/installation of approved lab equipment, expand centralised software licences & balance administrative workloads.`);
+
+      if (advisories.length === 0) {
+        advisories.push('<strong>All 12 KRAs On-Target:</strong> Every simulated indicator meets or exceeds HALA TUJU V1.4 2027 targets across all 5 Strategic Pillars and 3 Priority Focus areas.');
+      }
+
+      document.getElementById('advisoryList').innerHTML = advisories.map(a => `<li>${a}</li>`).join('');
+    }
+
+    function applySimulatorPreset(preset) {
+      const presets = {
+        baseline: { ge: 60, got: 88, ai: 40, pub: 3, cit: 0, ip: 0, grant: 0, inc: 0, mob: 2, mou: 0, lab: 25, trn: 70 },
+        target:   { ge: 70, got: 93, ai: 75, pub: 14, cit: 5, ip: 1, grant: 1, inc: 10000, mob: 2, mou: 4, lab: 100, trn: 90 },
+        stretch:  { ge: 80, got: 96, ai: 85, pub: 18, cit: 12, ip: 2, grant: 2, inc: 25000, mob: 4, mou: 6, lab: 100, trn: 95 }
+      };
+      Object.entries(presets[preset]).forEach(([k, v]) => {
+        document.getElementById('sim_' + k).value = v;
+      });
+      runKpiSimulation();
+    }
+
+    ['sim_ge', 'sim_got', 'sim_ai', 'sim_pub', 'sim_cit', 'sim_ip', 'sim_grant', 'sim_inc', 'sim_mob', 'sim_mou', 'sim_lab', 'sim_trn'].forEach(id => {
+      document.getElementById(id).addEventListener('input', runKpiSimulation);
+    });
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      renderMasterKpis();
+      renderEnrolmentTable();
+      renderStaffDirectory();
+      renderGapGrid();
+      initAllCharts();
+      runKpiSimulation();
+    });
+  </script>
+</body>
+</html>
